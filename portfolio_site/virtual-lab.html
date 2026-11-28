@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive virtual lab: Ly Thai Hoa</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="sheet">
+<header class="strip"><a class="doc" href="index.html">Ly Thai Hoa / Analog circuit portfolio</a><nav aria-label="Pages"><a href="index.html">Overview</a><a href="ldo.html">LDO regulator</a><a href="opamp.html">Lab 4: Op-amps</a><a href="mosfet.html">Lab 5: MOSFETs</a><a href="virtual-lab.html" aria-current="page">Virtual lab</a></nav></header>
+
+<h1>Interactive virtual lab</h1>
+<p class="lede">Browser simulators of my lab circuits on a breadboard, wired to a DC supply, a DVM, a function generator and a two-channel oscilloscope. Move parts and wires and the instruments respond, as on the bench. Labs 4 and 5 are from the course <i>Laboratory Exercises on Analog Electronics</i> at the University of Oulu.</p>
+<div class="note"><p>The circuit models are simplified (a TL072 macro-model with finite gain-bandwidth, slew rate, output swing, current limit and offset; square-law or EKV-style MOSFET; a coil model fitted to the measured LC resonator) and tuned to match my LTspice and bench results, so they are a training tool rather than a replacement for SPICE.</p></div>
+
+<h2 class="labgrp">Lab 4: Op-amp circuits (TL072)</h2>
+<p>Each simulator is one exercise of the Lab 4 report, with a TL072 on a ±15 V dual supply. Test-setup buttons rebuild the board for each measurement (load test, offset test, slew rate, common mode). The full write-up is on the <a href="opamp.html">Lab 4</a> page.</p>
+<div class="sims">
+  <a href="sim/lab4-inverting.html"><em>Lab 4 · Exercise 3</em><b>Inverting band-limited amplifier</b><span>Gain −10 V/V from 100 Hz to 10 kHz. Measure the band, the output swing, the 100 Ω load limit and the input offset (gain −1000 test).</span></a>
+  <a href="sim/lab4-noninverting.html"><em>Lab 4 · Exercise 4</em><b>Non-inverting band-limited amplifier</b><span>Gain 10 V/V with Z<sub>in</sub> = 16.2 kΩ. Compare the 1 MHz gain with the inverting version: it tends to 1, not 0.</span></a>
+  <a href="sim/lab4-follower.html"><em>Lab 4 · Exercise 5</em><b>Voltage follower</b><span>Small-signal bandwidth of about 5 MHz, and the slew rate (≈ 13 V/µs) from a 10 kHz square wave.</span></a>
+  <a href="sim/lab4-differential.html"><em>Lab 4 · Exercise 6</em><b>Differential amplifier</b><span>A<sub>diff</sub> ≈ 19.6 from a resistive differential source, then a 20 V<sub>pp</sub> common-mode test for A<sub>cm</sub> and CMRR.</span></a>
+</div>
+
+<h2 class="labgrp">Lab 5: MOSFET circuits (2N7000)</h2>
+<p>Each simulator is one exercise of the Lab 5 report. The full write-up is on the <a href="mosfet.html">Lab 5</a> page.</p>
+<div class="sims">
+  <a href="sim/nmos-parameters.html"><em>Lab 5 · Exercise 3</em><b>NMOS transistor parameters</b><span>DC characterisation of the 2N7000. Dual DC supply and DVM: sweep V<sub>G</sub> and watch V<sub>D</sub> fall to find V<sub>t</sub> and K.</span></a>
+  <a href="sim/cs-amplifier.html"><em>Lab 5 · Exercise 4</em><b>Common-source amplifier</b><span>Small-signal amplifier. Measure gain, f<sub>L</sub> and f<sub>H</sub> with the generator and scope; capacitor polarity is checked.</span></a>
+  <a href="sim/lc-resonance.html"><em>Lab 5 · Exercise 5</em><b>Parallel LC resonator</b><span>Passive tank circuit. Sweep the generator to find f<sub>0</sub>, B and Q; the probe's 20 pF shifts f<sub>0</sub> as on the bench.</span></a>
+  <a href="sim/tuned-amplifier.html"><em>Lab 5 · Exercise 6</em><b>Tuned amplifier</b><span>CS amplifier with the LC tank as drain load: −50 V/V at 0.96 MHz, with clipping at the maximum output.</span></a>
+  <a href="sim/colpitts.html"><em>Lab 5 · Exercise 7</em><b>Colpitts oscillator</b><span>Oscillator solved in real time: the oscillation builds up from noise. Find V<sub>MIN</sub>, change R<sub>S1</sub> or swap in a BC337.</span></a>
+</div>
+
+<footer><span>Ly Thai Hoa, Electronics student, University of Oulu</span><span>Simulation scripts and the interactive simulators were developed with help from an AI assistant (Claude). Design choices, builds and bench measurements are documented from my lab work.</span></footer>
+</main></body></html>

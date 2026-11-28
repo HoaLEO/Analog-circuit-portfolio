@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ly Thai Hoa: analog circuit portfolio</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="sheet">
+<header class="strip"><a class="doc" href="index.html">Ly Thai Hoa / Analog circuit portfolio</a><nav aria-label="Pages"><a href="index.html" aria-current="page">Overview</a><a href="ldo.html">LDO regulator</a><a href="opamp.html">Lab 4: Op-amps</a><a href="mosfet.html">Lab 5: MOSFETs</a><a href="virtual-lab.html">Virtual lab</a></nav></header>
+
+<h1>Ly Thai Hoa</h1>
+<p class="lede">Electronics student at the University of Oulu. I design analog circuits by hand, verify them in LTspice, build them on a breadboard and compare the bench measurements with the simulation.</p>
+
+<div class="cols">
+  <section><h3>Highlights</h3><ul>
+    <li>Discrete PMOS LDO, 5.0 V output: 6 mV simulated dropout at 50 mA, stability window mapped against output-capacitor ESR and load</li>
+    <li>TL072 op-amp stages built and measured: gain-of-10 band-limited amplifiers, 5 MHz follower, difference amplifier with about 69 dB measured CMRR</li>
+    <li>2N7000 MOSFET stages: common-source amplifier (−11.3 V/V measured), 0.96 MHz tuned amplifier, Colpitts oscillator</li>
+  </ul></section>
+  <section><h3>Tools and bench</h3><ul>
+    <li>LTspice: .op, .dc, .ac, .tran, .step, .meas test benches, loop-gain injection</li>
+    <li>ngspice and Python for batch runs and plots</li>
+    <li>Two-channel oscilloscope, function generator, dual DC supply, DMM, breadboard prototyping</li>
+  </ul></section>
+  <section><h3>Working method</h3><ul>
+    <li>Size every component from the specification, using standard E96 values</li>
+    <li>Include the measurement setup in simulation (×10 probe 20 pF, 50 Ω generator)</li>
+    <li>Report simulation and measurement side by side and explain the difference</li>
+  </ul></section>
+</div>
+
+<h2><span class="n">1</span>Featured project: discrete PMOS LDO</h2>
+<p>A 5 V low-dropout regulator built from lab parts: a 3.3 V Zener reference, a TL072 error amplifier and a PMOS pass device. The interesting part is stability: with a common-source pass device the loop has two low-frequency poles, and only the zero from the output capacitor's ESR brings the phase back. The simulations map where that works and where the output oscillates.</p>
+<figure><svg viewBox="0 0 880 350" role="img" aria-label="Simplified schematic of the PMOS LDO: Zener reference, TL072 error amplifier, PMOS pass device, feedback divider, output capacitor with ESR and load" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="none" stroke="#17212c" stroke-width="1.6">
+<rect width="880" height="350" fill="#fff" stroke="none"/>
+<g fill="#17212c" stroke="none">
+<text x="40" y="30" font-weight="600">VIN 5–12 V</text>
+<text x="514" y="70" font-weight="600">M1 PMOS</text><text x="514" y="86" fill="#4a5563">pass device</text>
+<text x="252" y="222" fill="#4a5563">TL072 error amp, ±15 V</text>
+<text x="272" y="140">+</text><text x="272" y="190">−</text>
+<text x="355" y="150" fill="#4a5563">100 Ω</text>
+<text x="590" y="160" font-weight="600">VOUT 5.0 V</text>
+<text x="634" y="210">R1 5.11k</text><text x="634" y="282">R2 10k</text>
+<text x="752" y="201">COUT 1 µF</text><text x="746" y="238" fill="#a3361f" font-weight="600">ESR</text>
+<text x="836" y="300" text-anchor="middle">5–50 mA</text>
+<text x="60" y="64" fill="#4a5563">+15 V</text><text x="124" y="102">2.37k</text>
+<text x="128" y="178">VREF 3.3 V</text>
+<text x="250" y="263" fill="#1d4e89">feedback to +in (common-source stage inverts)</text>
+<text x="40" y="334" fill="#4a5563">GND</text>
+</g>
+<!-- VIN rail and PMOS -->
+<line x1="40" y1="40" x2="500" y2="40"/>
+<line x1="500" y1="40" x2="500" y2="62"/><line x1="500" y1="62" x2="482" y2="62"/>
+<line x1="482" y1="56" x2="482" y2="104"/><line x1="474" y1="60" x2="474" y2="100"/>
+<line x1="482" y1="98" x2="500" y2="98"/><line x1="500" y1="98" x2="500" y2="170"/>
+<path d="M488 62 l-7 -4 v8 z" fill="#17212c"/>
+<!-- op amp and gate drive -->
+<path d="M260 120 L260 200 L340 160 Z"/>
+<line x1="340" y1="160" x2="356" y2="160"/><rect x="356" y="152" width="36" height="16"/>
+<line x1="392" y1="160" x2="450" y2="160"/><line x1="450" y1="160" x2="450" y2="80"/><line x1="450" y1="80" x2="474" y2="80"/>
+<!-- output rail -->
+<line x1="500" y1="170" x2="850" y2="170"/><circle cx="500" cy="170" r="2.5" fill="#17212c"/>
+<!-- divider -->
+<circle cx="620" cy="170" r="2.5" fill="#17212c"/><line x1="620" y1="170" x2="620" y2="186"/><rect x="612" y="186" width="16" height="36"/>
+<line x1="620" y1="222" x2="620" y2="258"/><circle cx="620" cy="245" r="2.5" fill="#17212c"/><rect x="612" y="258" width="16" height="36"/><line x1="620" y1="294" x2="620" y2="330"/>
+<!-- feedback route -->
+<line x1="620" y1="245" x2="230" y2="245" stroke="#1d4e89"/><line x1="230" y1="245" x2="230" y2="135" stroke="#1d4e89"/><line x1="230" y1="135" x2="260" y2="135" stroke="#1d4e89"/>
+<!-- reference -->
+<line x1="110" y1="70" x2="110" y2="80"/><rect x="102" y="80" width="16" height="36"/>
+<line x1="110" y1="116" x2="110" y2="272"/><circle cx="110" cy="185" r="2.5" fill="#17212c"/><line x1="110" y1="185" x2="260" y2="185"/>
+<path d="M96 268 l4 4 h20 l4 4"/><path d="M100 292 h20 l-10 -20 z"/><line x1="110" y1="292" x2="110" y2="330"/>
+<!-- COUT + ESR -->
+<circle cx="730" cy="170" r="2.5" fill="#17212c"/><line x1="730" y1="170" x2="730" y2="192"/><line x1="716" y1="192" x2="744" y2="192"/><line x1="716" y1="200" x2="744" y2="200"/>
+<line x1="730" y1="200" x2="730" y2="216"/><rect x="722" y="216" width="16" height="32"/><line x1="730" y1="248" x2="730" y2="330"/>
+<!-- load -->
+<line x1="836" y1="170" x2="836" y2="236"/><circle cx="836" cy="254" r="17"/><path d="M836 244 v20 M830 258 l6 6 l6 -6"/><line x1="836" y1="271" x2="836" y2="285"/><line x1="836" y1="306" x2="836" y2="330"/>
+<!-- ground -->
+<line x1="90" y1="330" x2="850" y2="330"/>
+</svg><figcaption><b>Figure 1.</b> Simplified schematic. The error amplifier runs from ±15 V, so it can drive the PMOS gate hard and the dropout stays at a few millivolts. <a href="ldo.html">Read the LDO design and results</a></figcaption></figure>
+
+<h2><span class="n">2</span>Projects</h2>
+<div class="tablewrap"><table class="projects"><caption>Table 1. Projects on this site</caption><thead><tr><th scope="col">Project</th><th scope="col">Circuit blocks</th><th scope="col">Verification</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row"><a href="ldo.html">Discrete PMOS LDO</a></th><td>Reference, error amplifier, pass device, feedback divider</td><td>Line and load regulation, dropout, PSRR, load transient, loop gain and phase margin</td><td>Simulated; bench build planned</td></tr><tr><th scope="row"><a href="opamp.html">Lab 4: Op-amp circuits (TL072)</a><br><small>Laboratory Exercises on Analog Electronics, Univ. of Oulu</small></th><td>Inverting and non-inverting band-limited amplifiers, follower, difference amplifier</td><td>Gain, bandwidth, output swing, offset, slew rate, CMRR</td><td>Simulated and measured</td></tr><tr><th scope="row"><a href="mosfet.html">Lab 5: MOSFET circuits (2N7000)</a><br><small>Laboratory Exercises on Analog Electronics, Univ. of Oulu</small></th><td>Device parameters, CS amplifier, LC resonator, tuned amplifier, Colpitts oscillator</td><td>V<sub>t</sub>, K, g<sub>m</sub>, gain, f<sub>L</sub>/f<sub>H</sub>, f<sub>0</sub>, Q</td><td>Simulated; measured through the LC resonator</td></tr><tr><th scope="row"><a href="virtual-lab.html">Interactive virtual lab</a></th><td>Breadboard, DC supply, function generator, oscilloscope</td><td>Browser simulators of every Lab 4 and Lab 5 exercise</td><td>Online</td></tr></tbody></table></div>
+
+<h2><span class="n">3</span>Other coursework</h2>
+<p>Labs 1 to 5 belong to the course <i>Laboratory Exercises on Analog Electronics</i> at the University of Oulu. Labs 4 and 5 are documented on their own pages; labs 1 to 3 covered:</p>
+<ul>
+  <li>RC circuits: time constants, first-order filters and cutoff-frequency measurement</li>
+  <li>Diodes: half-wave rectifier with ripple filter, 3.3 V Zener limiter, clamper</li>
+  <li>BJT amplifiers: common-emitter, common-base and common-collector stages</li>
+</ul>
+<p>Lab exercises were done together with my lab partner Ahsan MD Haque.</p>
+
+<h2><span class="n">4</span>Contact</h2>
+<p>Email: <a href="mailto:lythaihoa2019@gmail.com">lythaihoa2019@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/ly-thai-hoa-85b157240/">linkedin.com/in/ly-thai-hoa-85b157240</a></p>
+
+<footer><span>Ly Thai Hoa, Electronics student, University of Oulu</span><span>Revision A, November 2026</span></footer>
+</main></body></html>

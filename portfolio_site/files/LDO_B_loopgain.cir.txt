@@ -1,0 +1,34 @@
+* LDO-B Loop gain and phase margin (Middlebrook injection)
+* Version B: PMOS pass device (common source) = the classic LDO used in ICs. Simulation only.
+* Generic PMOS model below (|Vt| = 1.8 V, Rds_on ~ 0.1-0.3 ohm), no extra library needed.
+.include TL072.mod
+.param VINV=6 IL=50m ESR=1 COUTV=1u
+VP vp 0 15
+VN vn 0 -15
+VIN vin 0 {VINV}
+RZ vp ref 2.37k
+DZ 0 ref DZ3V3
+.model DZ3V3 D(Is=1e-14 Rs=2 BV=3.3 IBV=5m)
+* error amplifier: feedback on +in, Vref on -in (common-source PMOS inverts)
+XU1 fb ref vp vn g0 TL072
+RG g0 gate 100
+M1 out gate vin vin PPASS
+.model PPASS PMOS(Level=1 VTO=-1.8 KP=0.5 LAMBDA=0.02)
+CGS gate vin 400p
+CGD gate out 80p
+* loop-gain injection (Middlebrook): T = -V(out)/V(fbt)
+VINJ fbt out 0 AC 1
+R1 fbt fb 5.11k
+R2 fb 0 10k
+COUT out cx {COUTV}
+RESR cx 0 {ESR}
+ILOAD out 0 {IL}
+.ac dec 50 1 100Meg
+.meas AC fc WHEN mag(-V(out)/V(fbt))=1
+.meas AC phc FIND ph(-V(out)/V(fbt)) AT fc
+.meas AC PM PARAM 180+phc
+* if PM comes out in radians in your LTspice version, use PM_deg = 180+phc*180/pi
+.step param ESR list 0.01 0.1 0.3 1 3
+* Operating-point hint: without it LTspice converges to a false solution V(out) = -24 V (TL072 phase reversal when fb < V-)
+.nodeset V(out)=5 V(fb)=3.3
+.end

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4, op-amp circuits: Ly Thai Hoa</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="sheet">
+<header class="strip"><a class="doc" href="index.html">Ly Thai Hoa / Analog circuit portfolio</a><nav aria-label="Pages"><a href="index.html">Overview</a><a href="ldo.html">LDO regulator</a><a href="opamp.html" aria-current="page">Lab 4: Op-amps</a><a href="mosfet.html">Lab 5: MOSFETs</a><a href="virtual-lab.html">Virtual lab</a></nav></header>
+
+<h1>Lab 4: Op-amp circuits (TL072)</h1>
+<p class="course">Lab 4 of the course <i>Laboratory Exercises on Analog Electronics</i>, University of Oulu</p>
+<p class="lede">Four TL072 configurations designed from a specification, simulated in LTspice, built on a breadboard and measured with a ±15 V supply, function generator and oscilloscope.</p>
+
+<h2><span class="n">1</span>Inverting band-limited amplifier</h2>
+<p>Specification: gain −10 V/V, input impedance 16.2 kΩ, f<sub>L</sub> ≈ 100 Hz and f<sub>H</sub> ≈ 10 kHz. Design: R1 = 16.2 kΩ sets the input impedance, R2 = 162 kΩ sets the gain, an input coupling capacitor in series with R1 sets f<sub>L</sub>, and a capacitor across R2 sets f<sub>H</sub>.</p>
+<div class="fig2">
+<figure><img src="img/lab4_inverting_sch.jpg" alt="Inverting amplifier schematic" loading="lazy"><figcaption><b>Figure 1.</b> LTspice schematic.</figcaption></figure>
+<figure><img src="img/lab4_inverting_bode.jpg" alt="Inverting amplifier Bode plot" loading="lazy"><figcaption><b>Figure 2.</b> Simulated frequency response.</figcaption></figure>
+</div>
+<div class="tablewrap"><table class=""><caption>Table 1. Inverting amplifier</caption><thead><tr><th scope="col">Parameter</th><th class="num" scope="col">Simulated</th><th class="num" scope="col">Measured</th></tr></thead><tbody><tr><th scope="row">Passband gain</th><td class="num"><span class="sim">9.90 V/V (19.9 dB)</span></td><td class="num"><span class="meas">8.42 V/V (18.5 dB)</span></td></tr><tr><th scope="row">f<sub>L</sub></th><td class="num"><span class="sim">100.6 Hz</span></td><td class="num"><span class="meas">100 Hz</span></td></tr><tr><th scope="row">f<sub>H</sub></th><td class="num"><span class="sim">9.61 kHz</span></td><td class="num"><span class="meas">10 kHz</span></td></tr><tr><th scope="row">Gain at 1 Hz / 1 MHz</th><td class="num"><span class="sim">0.102 / 0.098 V/V</span></td><td class="num"><span class="meas">0.12 / 0.17 V/V</span></td></tr><tr><th scope="row">Max output swing, no load</th><td class="num"><span class="sim">+13.3 / −12.9 V</span></td><td class="num"><span class="meas">+13.8 / −13.9 V</span></td></tr><tr><th scope="row">Max output swing, 100 Ω load</th><td class="num"><span class="sim">+2.55 / −2.47 V</span></td><td class="num"><span class="meas">+2.50 / −2.60 V</span></td></tr></tbody></table></div>
+<p class="legend"><span class="sim">Blue</span> = LTspice simulation, <span class="meas">green</span> = bench measurement.</p>
+<p>With a 100 Ω load the swing collapses to about ±2.5 V: the TL072 output current is limited to roughly 25 mA, so it cannot drive a low-resistance load to the rails.</p>
+
+<h3>Input offset</h3>
+<p>With the input grounded and a noise gain of 1 + R2/R1 = 1001, the output shows the amplified input offset. The bench output was 10.23 V, which corresponds to about 10.2 mV of input offset. The macromodel gives only 10.9 µV, because it does not model device offset. The measured value is near the 10 mV maximum in the TL072C datasheet, a reminder that a DC-coupled high-gain stage needs offset trimming or AC coupling.</p>
+
+<h2><span class="n">2</span>Non-inverting band-limited amplifier</h2>
+<p>Same specification with a non-inverting topology. The key difference appears at high frequency: when the feedback capacitor shorts R2, an inverting stage falls towards zero gain, while a non-inverting stage falls only to unity (simulated 0.981 V/V at 1 MHz).</p>
+<div class="tablewrap"><table class=""><caption>Table 2. Non-inverting amplifier</caption><thead><tr><th scope="col">Parameter</th><th class="num" scope="col">Simulated</th><th class="num" scope="col">Measured</th></tr></thead><tbody><tr><th scope="row">Passband gain</th><td class="num"><span class="sim">9.998 V/V (20.0 dB)</span></td><td class="num"><span class="meas">8.5 V/V (18.5 dB)</span></td></tr><tr><th scope="row">f<sub>L</sub> / f<sub>H</sub></th><td class="num"><span class="sim">95.8 Hz / 9.85 kHz</span></td><td class="num"></td></tr><tr><th scope="row">Gain at 1 Hz / 1 MHz</th><td class="num"><span class="sim">0.103 / 0.981 V/V</span></td><td class="num"></td></tr></tbody></table></div>
+
+<h2><span class="n">3</span>Voltage follower: bandwidth and slew rate</h2>
+<div class="tablewrap"><table class=""><caption>Table 3. Follower</caption><thead><tr><th scope="col">Parameter</th><th class="num" scope="col">Simulated</th><th class="num" scope="col">Measured</th></tr></thead><tbody><tr><th scope="row">f<sub>H</sub> (1 V<sub>p</sub> output)</th><td class="num"><span class="sim">4.92 MHz</span></td><td class="num"><span class="meas">5.0 MHz</span></td></tr><tr><th scope="row">Slew rate (square wave, 10 kHz)</th><td class="num"><span class="sim">12.9 V/µs</span></td><td class="num"><span class="meas">22.1 V/µs</span></td></tr></tbody></table></div>
+<p>The follower bandwidth matches the gain-bandwidth product. The measured slew rate is above the datasheet typical of 13 V/µs; the estimate depends strongly on which part of the edge is fitted.</p>
+
+<h2><span class="n">4</span>Difference amplifier and CMRR</h2>
+<p>R1 = R3 = 10 kΩ and R2 = R4 = 196 kΩ give a differential input impedance of 20 kΩ and a gain of 19.6 V/V. The source is a function generator driving a 22.6 Ω / 4.7 Ω / 22.6 Ω divider, so the amplifier sees a small differential signal on top of a large common-mode signal.</p>
+<div class="fig2">
+<figure><img src="img/lab4_diff_sch.jpg" alt="Difference amplifier schematic" loading="lazy"><figcaption><b>Figure 3.</b> Difference amplifier with the differential test source.</figcaption></figure>
+<figure><img src="img/lab4_diff_bode.jpg" alt="Difference amplifier frequency response" loading="lazy"><figcaption><b>Figure 4.</b> Simulated response: f<sub>3dB</sub> = 172 kHz, limited by the op-amp GBW (estimate 194 kHz).</figcaption></figure>
+</div>
+<div class="tablewrap"><table class=""><caption>Table 4. Difference amplifier</caption><thead><tr><th scope="col">Parameter</th><th class="num" scope="col">Simulated</th><th class="num" scope="col">Measured</th></tr></thead><tbody><tr><th scope="row">V<sub>in+</sub> − V<sub>in−</sub></th><td class="num"><span class="sim">0.1035 V<sub>pp</sub></span></td><td class="num"><span class="meas">0.112 V<sub>pp</sub></span></td></tr><tr><th scope="row">Differential gain A<sub>diff</sub></th><td class="num"><span class="sim">19.58 V/V</span></td><td class="num"><span class="meas">17.86 V/V</span></td></tr><tr><th scope="row">Common-mode gain A<sub>cm</sub> (20 V<sub>pp</sub> in)</th><td class="num"><span class="sim">50.3 mV/V</span></td><td class="num"><span class="meas">6.2 mV/V</span></td></tr><tr><th scope="row">CMRR = A<sub>diff</sub>/A<sub>cm</sub></th><td class="num"><span class="sim">389 (51.8 dB)</span></td><td class="num"><span class="meas">about 2900 (69 dB)</span></td></tr></tbody></table></div>
+<p class="legend"><span class="sim">Blue</span> = LTspice simulation, <span class="meas">green</span> = bench measurement.</p>
+<p>The measured common-mode gain is calculated from 129 mV<sub>pp</sub> at the output for a 20.9 V<sub>pp</sub> common-mode input. In a difference amplifier the CMRR is set mainly by how well R2/R1 matches R4/R3; with 1 % resistors the worst case is around 40 dB, so the built circuit matched well.</p>
+
+<p><a href="virtual-lab.html">Try these circuits in the interactive virtual lab</a></p>
+
+<footer><span>Ly Thai Hoa, Electronics student, University of Oulu</span><span>Revision A, November 2026</span></footer>
+</main></body></html>
